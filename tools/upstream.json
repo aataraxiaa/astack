@@ -4,7 +4,7 @@
     "pstack": {
       "upstreamPath": "pstack",
       "localPath": "plugins/astack",
-      "sha": "df581122cde17e6e27686b5a448bde23e4ad4318",
+      "sha": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
       "exclude": [
         ".cursor-plugin/",
         ".gitignore",
@@ -14,7 +14,8 @@
         "automations/",
         "docs/",
         "skills/make-bot-ui/",
-        "skills/poteto-mode/scripts/worktree-audit.sh"
+        "skills/poteto-mode/scripts/worktree-audit.sh",
+        "plugin.json"
       ]
     },
     "cursor-team-kit": {

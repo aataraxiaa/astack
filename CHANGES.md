@@ -1,5 +1,13 @@
 # AStack changes
 
+## 0.1.8 - PStack 0.15.51 and build
+
+Port original PStack at aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb. Add nine workflow and formal-verification skills, statechart TLA+ and Lean support, worker briefs, and updated eval guidance. Retire upstream orchestration scripts and the fixed plan validator; retain native merge, watcher, verification-driver, and human-decision policies. Rename the main workflow from `/auto` to `/build`, its agents to `build-agent`, and help to `build-help`. The model override value `auto` still means inherit the parent model.
+
+Maintenance now validates local Codex only. Claude compatibility remains packaged, with no Claude installation or execution requirement.
+
+Migration: update saved prompts and project instructions to `/build` and reload the plugin in a fresh session.
+
 ## 0.1.7 - Generic development guidance
 
 Remove Apple-specific simulator cleanup commands, Xcode cache advice, Swift examples, and the mobile simulator assumption from shared workflows. Cleanup follows project toolchain instructions, and verification uses the shared driver-selection policy. Host compatibility and release infrastructure are unchanged.

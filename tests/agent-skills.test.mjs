@@ -26,16 +26,16 @@ import { validateProsePaths, validateSkillsTree, walk } from "../tools/validate-
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const skillsDir = join(repoRoot, "plugins/astack/skills");
 const requiredPortableFiles = [
-  "auto/references/agents/comment-sicko.md",
-  "auto/references/licenses/LICENSE",
-  "auto/references/licenses/LICENSE-cursor-team-kit",
-  "auto/references/licenses/NOTICE.md",
+  "build/references/agents/comment-sicko.md",
+  "build/references/licenses/LICENSE",
+  "build/references/licenses/LICENSE-cursor-team-kit",
+  "build/references/licenses/NOTICE.md",
 ];
 
 describe("shared Agent Skills tree", () => {
   test("public skills include auto and exclude every principle leaf", () => {
     const names = publicSkills(skillsDir);
-    expect(names).toContain("auto");
+    expect(names).toContain("build");
     expect(names.some((n) => n.startsWith("principle-"))).toBe(false);
   });
 
@@ -231,7 +231,7 @@ describe("shared Agent Skills tree", () => {
         symlinkSync(join(skillsDir, name), join(installed, name), "dir");
       }
 
-      const auto = join(installed, "auto");
+      const auto = join(installed, "build");
       for (const file of [
         join(auto, "SKILL.md"),
         join(auto, "references", "codex-tools.md"),

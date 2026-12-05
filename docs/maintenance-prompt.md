@@ -30,9 +30,10 @@ unchanged-upstream exit; do not reapply or bump versions blindly. A missing
 catalog row or generated file is work to complete, not an operator blocker.
 
 Before publishing, inspect the diff, run project checks, and verify the exact
-candidate through Claude Code and Codex native plugin mechanisms, including
+candidate through the local Codex native plugin mechanism, including
 tools/runtime-smoke.mjs. An old installed version is not candidate proof.
 Preserve host configuration and restore its original marketplace sources.
+Do not install or test Claude, or provision cloud installations or test jobs.
 Publish only to the explicitly authorized repository after all gates pass and
 the base remains current. Never force-push, move existing tags, expose
 credentials, change visibility, or broaden access.

@@ -28,7 +28,7 @@ A failure after a successful sync can leave a partial candidate in the working b
 
 ## Portable scheduled maintenance
 
-Use [maintenance setup](maintenance.md) to commission a scheduled agent on a host with authenticated Claude Code, Codex, and GitHub access. The [scheduler prompt](maintenance-prompt.md) points the agent at the same committed runbook on every run. Scheduling, credentials, checkout paths, and publication authorization are host settings outside this repository.
+Use [maintenance setup](maintenance.md) to commission a scheduled agent on a host with authenticated local Codex and GitHub access. The [scheduler prompt](maintenance-prompt.md) points the agent at the same committed runbook on every run. Scheduling, credentials, checkout paths, and publication authorization are host settings outside this repository.
 
 A weekly interval is the default suggested cadence for the scheduled agent. Run one publisher per repository. The plugin itself neither installs nor enables a scheduler. See [the diagrams](workflow.md) for the source chain and release gates.
 
@@ -37,7 +37,7 @@ A weekly interval is the default suggested cadence for the scheduled agent. Run 
 `.github/workflows/upstream.yml` polls every six hours and supports a manual run. It has three jobs:
 
 1. **Prepare.** Read original upstream, adapt on an isolated checkout, run generation, repository tests, bundled script typecheck and tests. Build a candidate Git bundle and preserve the sync report. This job has no repository write permission.
-2. **Runtime.** On a dedicated ephemeral macOS runner, verify the candidate checksum and commit, then run an operator-owned acceptance executable against the exact candidate. Both Claude Code and Codex must pass. The executable is outside the downloaded candidate so upstream cannot redefine the release gate.
+2. **Runtime.** On a dedicated ephemeral macOS runner, verify the candidate checksum and commit, then run an operator-owned acceptance executable against the exact candidate. The local Codex runtime contract must pass. The executable is outside the downloaded candidate so upstream cannot redefine the release gate.
 3. **Publish.** In a separate environment with repository write permission, verify the same bundle and commit. Refuse if main advanced. Fast-forward main and create the version tag atomically, then create the GitHub release with the plugin archive. It does not execute candidate scripts with the write token.
 
 Configure these repository variables only after testing the pipeline:
@@ -62,4 +62,4 @@ The GitHub publication path is opt-in. Inspect repository variables to determine
 - If the push succeeded but GitHub release creation failed, rerun the failed publish job from that run. It accepts the already-published candidate commit and tag only when they match exactly, then creates the missing release. It never moves an existing tag.
 - Roll back installed clients to a previous release. To undo behavior on main, revert the affected change in a new commit and ship a new AStack version; do not rewrite a published tag.
 
-Keep failed release runs visible in GitHub notifications. The pipeline does not post messages or open PRs automatically. After deployment, verify that each harness refreshes its installed cache and recognizes the new AStack version; a GitHub release alone does not establish client uptake.
+Keep failed release runs visible in GitHub notifications. The pipeline does not post messages or open PRs automatically. After deployment, verify that local Codex refreshes its installed cache and recognizes the new AStack version; a GitHub release alone does not establish client uptake.

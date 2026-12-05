@@ -85,8 +85,8 @@ describe("parseModels", () => {
   });
 
   test("a role whose skill directory does not exist throws naming both", () => {
-    expect(parse(() => {}, (skill) => skill !== "why")).toThrow(
-      'models.json: role "why investigators" names skill "why", which has no SKILL.md',
+    expect(parse(() => {}, (skill) => skill !== "how")).toThrow(
+      'models.json: role "how explorer" names skill "how", which has no SKILL.md',
     );
   });
 

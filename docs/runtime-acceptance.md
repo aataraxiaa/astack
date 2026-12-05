@@ -1,21 +1,17 @@
-# Native runtime release checks
+# Local Codex release checks
 
-Set `ASTACK_ARTIFACTS_DIR` to an absolute directory outside every Git checkout. Run the committed release smoke test after installing the candidate in both harnesses:
+Set `ASTACK_ARTIFACTS_DIR` to an absolute directory outside every Git checkout. Install the exact candidate through Codex's native plugin mechanism on the local host, then run:
 
 ```sh
 bun tools/runtime-smoke.mjs "$ASTACK_ARTIFACTS_DIR/runtime"
 ```
 
-The test requires authenticated Claude Code and Codex CLIs. It preserves raw responses and a result summary outside the repository, and fails unless:
+The test requires an authenticated local Codex CLI. It preserves responses and a result summary outside the repository. It fails unless Codex reads this release's installed `bro` skill from its native plugin cache, completes the requested rewrite, and identifies the path it used. A completed answer without a successful installed-skill read does not pass.
 
-- Claude's native session inventory contains this AStack version, every public command, and every declared agent.
-- Claude successfully invokes the installed `astack:bro` skill without a permission failure.
-- Codex successfully reads this version's installed `bro` skill from its native plugin cache and completes the requested rewrite.
+The request is read-only and forbids delegation, file edits, and other workflows. Use an isolated profile or temporary marketplace source, compare the installed content with the candidate, and restore host settings afterwards. A matching version alone is insufficient.
 
-It disables the old pstack plugin only in the Claude test process so its hook cannot compete with AStack. It does not change the user's persistent settings. Both model calls are read-only smoke requests with no delegation or workflow expansion.
+Claude compatibility remains in the distributable plugin. Claude installation, authentication, and execution are not part of this maintenance or release gate. Shared packaging and hook contracts remain covered by repository tests. The default maintenance workflow runs locally and does not provision cloud installations or cloud test jobs.
 
-This is native registration and execution evidence, not an exhaustive proof of all workflows. Repository tests separately cover reference reachability, hook enable/disable behavior, model mapping generation, sync conflict handling, and script behavior.
+This is installed-skill execution evidence, not proof of every workflow. Changes to particular workflows need focused evidence. Delegation changes need a dispatch check; lifecycle changes need update/reload/rollback checks. Verify instruction changes in a fresh Codex session, and distinguish completed checks from untested surfaces.
 
-For changes to particular workflows, add focused behavioral evidence. Delegation changes need a dispatch check; installation lifecycle changes need update/reload/rollback checks. A release report must distinguish completed checks from untested surfaces.
-
-The optional GitHub self-hosted runtime job accepts an operator-owned executable taking a plugin directory and an evidence directory. That executable must install and test the candidate before returning success; it must not replace the smoke check with manifest-only validation. A local scheduled agent can perform those steps on any commissioned host with both authenticated harnesses available. See [maintenance setup](maintenance.md).
+The optional self-hosted publication workflow takes an operator-owned checker with the plugin directory and evidence directory as arguments. If separately commissioned, it must satisfy this Codex contract. It is not enabled by local maintenance setup. See [maintenance setup](maintenance.md).

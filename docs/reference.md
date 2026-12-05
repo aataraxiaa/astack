@@ -4,16 +4,25 @@ Start with the [README](../README.md).
 
 ## Slash commands
 
-The package includes 58 skill directories: 34 public skills and 24 `principle-*` references. Claude Code uses `/astack:<name>`. In Codex, request a skill by name or install the [optional shortcuts](#codex) for the `/name` form below.
+The package includes 67 skill directories: 43 public skills and 24 `principle-*` references. Claude Code uses `/astack:<name>`. In Codex, request a skill by name or install the [optional shortcuts](#codex) for the `/name` form below.
 
 Find each skill's instructions in the [skills tree](../plugins/astack/skills/).
 
 | command | use it when |
 | --- | --- |
-| `/auto` | default entry point for any non-trivial task |
-| `/auto-help` | choose a workflow or get setup help without starting the work |
+| `/build` | default entry point for any non-trivial task |
+| `/ketchup` | catch up on progress and every waiting decision |
+| `/ketchup-video` | produce a narrated visual catch-up |
+| `/in-your-own-words` | play back the intended goal before work |
+| `/sharpen` | rewrite a prompt to make its goal precise |
+| `/reframe` | learn the expert terms for what you are building |
+| `/no-prose` | replace enforceable agent rules with code and checks |
+| `/statechart` | check and draw TLA+ models or Lean 4 proofs |
+| `/create-formal-verification-skill` | create a project driver for formal property checks |
+| `/maintain-formal-verification-skill` | update a formal verification driver after code changes |
+| `/build-help` | choose a workflow or get setup help without starting the work |
 | `/how` | walk through how a subsystem works |
-| `/why` | investigate why something was built this way (parallel multi-MCP evidence) |
+| `/why` | investigate why something was built this way from cited records |
 | `/architect` | settle types and module shape before writing code that crosses a function boundary |
 | `/arena` | run N parallel attempts at the same task and pick the best parts |
 | `/interrogate` | have three different models try to break a diff |
@@ -51,7 +60,7 @@ Claude Code and Codex share one skills tree and have native manifests and routin
 
 ### Codex
 
-Use the native marketplace installation in the [README](../README.md#codex). Request an installed skill by name. The [Codex mapping](../plugins/astack/skills/auto/references/codex-tools.md) maps workflow actions to available capabilities. Optional prompt stubs live in `.codex-plugin/prompts`; they are not required for native skill discovery.
+Use the native marketplace installation in the [README](../README.md#codex). Request an installed skill by name. The [Codex mapping](../plugins/astack/skills/build/references/codex-tools.md) maps workflow actions to available capabilities. Optional prompt stubs live in `.codex-plugin/prompts`; they are not required for native skill discovery.
 
 ### Automatic routing
 
@@ -67,6 +76,6 @@ Bun is needed for bundled scripts. GitHub workflows need authenticated `gh`; som
 
 See [upstream workflow](upstream.md), [adaptations](adaptations.md), and [CONTRIBUTING](../CONTRIBUTING.md). The command table above is the generator's source for Codex prompt descriptions; maintain one row per public skill.
 
-The skill tree is synced against upstream `df581122cde17e6e27686b5a448bde23e4ad4318` (v0.15.15). The machine-readable pin in `tools/upstream.json` is authoritative. The update tool keeps this sentence current.
+The skill tree is synced against upstream `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb` (v0.15.51). The machine-readable pin in `tools/upstream.json` is authoritative. The update tool keeps this sentence current.
 
 See [NOTICE](../NOTICE.md) and [LICENSE](../LICENSE) for attribution.

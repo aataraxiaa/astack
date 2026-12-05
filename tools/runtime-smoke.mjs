@@ -13,7 +13,6 @@ assert(process.argv.length === 3 && (rel.startsWith("..") || isAbsolute(rel)), "
 mkdirSync(reports, { recursive: true });
 const version = readFileSync(join(root, "VERSION"), "utf8").trim();
 const plugin = join(root, "plugins/astack");
-const manifest = JSON.parse(readFileSync(join(plugin, ".claude-plugin/plugin.json"), "utf8"));
 
 function run(name, command, args) {
   try {
@@ -26,26 +25,7 @@ function run(name, command, args) {
   }
 }
 
-const claudeVersion = run("claude-version.txt", "claude", ["--version"]).trim();
 const codexVersion = run("codex-version.txt", "codex", ["--version"]).trim();
-const claudeRaw = JSON.parse(run("claude.json", "claude", [
-  "-p", "/astack:bro Rewrite this clearly: We should leverage the existing implementation to facilitate a more robust outcome.",
-  "--output-format", "json", "--max-turns", "4", "--allowedTools", "Skill,Read",
-  "--permission-mode", "dontAsk", "--settings", JSON.stringify({ enabledPlugins: { "pstack@pstack-claude": false } }),
-]));
-const claudeEvents = Array.isArray(claudeRaw) ? claudeRaw : [claudeRaw];
-const init = claudeEvents.find((e) => e.type === "system" && e.subtype === "init");
-assert(init, "Claude must expose its native plugin inventory");
-const installed = init.plugins.find((p) => p.source === "astack@astack");
-assert.equal(installed?.version, version, "Claude loaded a different AStack release");
-for (const name of publicSkills(join(plugin, "skills"))) assert(init.slash_commands.includes(`astack:${name}`), `Claude did not register ${name}`);
-for (const agent of manifest.agents) {
-  const name = agent.split("/").at(-1).replace(/\.md$/, "");
-  assert(init.agents.includes(`astack:${name}`), `Claude did not register agent ${name}`);
-}
-const result = claudeEvents.find((e) => e.type === "result");
-assert(result && !result.is_error && result.subtype === "success" && result.result.trim(), "Claude skill invocation failed");
-assert.deepEqual(result.permission_denials ?? [], [], "Claude hit a permission failure");
 
 const codexEvents = run("codex.jsonl", "codex", [
   "exec", "--ephemeral", "--sandbox", "read-only", "--json",
@@ -56,5 +36,5 @@ assert(!codexEvents.some((e) => e.type === "turn.failed"), "Codex invocation fai
 const skillPath = `/plugins/cache/astack/astack/${version}/skills/bro/SKILL.md`;
 assert(codexEvents.some((e) => e.item?.type === "command_execution" && e.item.exit_code === 0 && e.item.command.includes(skillPath) && e.item.aggregated_output.includes("name: bro")), "Codex did not read this release's installed skill");
 assert(codexEvents.some((e) => e.item?.type === "agent_message" && e.item.text.includes(skillPath)), "Codex did not identify the installed skill it used");
-writeFileSync(join(reports, "result.json"), JSON.stringify({ version, claudeVersion, codexVersion, skills: agentSkills(join(plugin, "skills")).length, publicCommands: publicSkills(join(plugin, "skills")).length, claudeAgents: manifest.agents.length, claude: "passed", codex: "passed", scope: "native registration and installed bro invocation; not exhaustive workflow behavior" }, null, 2) + "\n");
-console.log(`AStack ${version}: Claude and Codex native smoke checks passed.`);
+writeFileSync(join(reports, "result.json"), JSON.stringify({ version, codexVersion, skills: agentSkills(join(plugin, "skills")).length, publicCommands: publicSkills(join(plugin, "skills")).length, codex: "passed", scope: "local Codex installed bro invocation; not exhaustive workflow behavior" }, null, 2) + "\n");
+console.log(`AStack ${version}: local Codex smoke check passed.`);

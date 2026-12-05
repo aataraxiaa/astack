@@ -68,18 +68,18 @@ describe("static plugin invariants", () => {
 
   test("a skill dispatching a plugin agent by its bare name fails and names the site", () => {
     const root = plugin((r) => {
-      agent(r, "auto-agent");
-      skill(r, "caller", "", 'Spawn with `subagent_type: "auto-agent"`.\n');
+      agent(r, "build-agent");
+      skill(r, "caller", "", 'Spawn with `subagent_type: "build-agent"`.\n');
     });
     expect(() => check(root)).toThrow(
-      'skills/caller/SKILL.md:6: subagent_type: "auto-agent" (use "astack:auto-agent")',
+      'skills/caller/SKILL.md:6: subagent_type: "build-agent" (use "astack:build-agent")',
     );
   });
 
   test("a skill dispatching a plugin agent by its namespaced name passes", () => {
     const root = plugin((r) => {
-      agent(r, "auto-agent");
-      skill(r, "caller", "", 'Spawn with `subagent_type: "astack:auto-agent"`.\n');
+      agent(r, "build-agent");
+      skill(r, "caller", "", 'Spawn with `subagent_type: "astack:build-agent"`.\n');
     });
     expect(() => check(root)).not.toThrow();
   });

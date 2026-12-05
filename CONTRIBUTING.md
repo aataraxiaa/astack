@@ -18,15 +18,8 @@ The generator owns versions, model sections, native agent lists, Codex prompt st
 The check script also installs bundled dependencies with the frozen lockfile, typechecks them, and runs their tests. When changing bundled script formatting, use the inherited Prettier settings:
 
 ```sh
-cd plugins/astack/skills/auto/scripts
+cd plugins/astack/skills/build/scripts
 bunx prettier@3.6.2 --check .
-```
-
-When Claude Code is available:
-
-```sh
-claude plugin validate plugins/astack --strict
-claude plugin validate . --strict
 ```
 
 Validate workflow changes with actionlint. Inspect workflow permissions and publication gates before enabling automation. Static checks and shell-hook tests are not native runtime acceptance. Follow [runtime acceptance](docs/runtime-acceptance.md) before release.
@@ -35,4 +28,4 @@ Validate workflow changes with actionlint. Inspect workflow permissions and publ
 
 AStack has its own semver in `VERSION`. Add a matching `## <version> - <title>` entry to `CHANGES.md`, regenerate, and pass the checks. Keep the upstream version and immutable commit separate in provenance and pins. Automatic upstream updates increment AStack's patch version; AStack-only changes may bump its version independently.
 
-Set up scheduled updates using the portable [maintenance runbook](docs/maintenance.md) and authenticated Claude Code and Codex installations. The optional GitHub publisher requires an ephemeral validation runner, trusted runtime checker, and release environment. No release should claim that tests ran if only manifests were validated. Publishing details and recovery procedures are in [the upstream workflow](docs/upstream.md).
+Set up scheduled updates using the portable [maintenance runbook](docs/maintenance.md) and an authenticated local Codex installation. The optional GitHub publisher requires an ephemeral validation runner, trusted runtime checker, and release environment. No release should claim that tests ran if only manifests were validated. Publishing details and recovery procedures are in [the upstream workflow](docs/upstream.md).

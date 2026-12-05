@@ -1,6 +1,77 @@
 {
   "substitutions": [
     {
+      "pattern": "from `/visualize`",
+      "replacement": "from an available visualization tool",
+      "rationale": "Visualization is a host capability, not a bundled AStack command.",
+      "files": "^skills/ketchup/SKILL\\.md$"
+    },
+    {
+      "pattern": "a `/visualize` chart",
+      "replacement": "a chart from an available visualization tool",
+      "rationale": "Use the active host visualization capability.",
+      "files": "^skills/ketchup/SKILL\\.md$"
+    },
+    {
+      "pattern": "the pstack [`/statechart`]",
+      "replacement": "the AStack [`/statechart`]",
+      "rationale": "The formal verification creator points to the bundled AStack statechart skill."
+    },
+    {
+      "pattern": "Use for poteto, /poteto-mode,",
+      "replacement": "Use for /build,",
+      "rationale": "Expose only the native workflow trigger; preserve original author identities in attribution."
+    },
+    {
+      "pattern": "Families go by prefix, and the longest match wins: `claude-fable-*`, `claude-*`, and `gemini-*`, after dropping a leading `cursor-`. Any other slug's family is its text before the first hyphen.",
+      "replacement": "Use the model family and vendor exposed by the active runtime.",
+      "rationale": "Native model identifiers do not follow Cursor slug prefixes."
+    },
+    {
+      "pattern": "subagent_type: \"comment-sicko\"",
+      "replacement": "subagent_type: \"astack:comment-sicko\"",
+      "rationale": "Claude plugin agents require their namespace."
+    },
+    {
+      "pattern": "`environment: \"cloud\"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: \"local\"` only when the worker needs access to something on the user's computer.",
+      "replacement": "`run_in_background: true` and the step 3 model, left unset for `auto` or `inherit-parent`. Workers use the active runtime and each writer needs its own worktree.",
+      "rationale": "Map upstream worker execution to native runtime isolation."
+    },
+    {
+      "pattern": "by default `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-neon-xhigh`",
+      "replacement": "by default the runners in [Models](#models)",
+      "rationale": "Keep diverse panel choices in native model configuration.",
+      "files": "^skills/arena/SKILL\\.md$"
+    },
+    {
+      "pattern": "by default `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`",
+      "replacement": "by default the cross-judge pool in [Models](#models)",
+      "rationale": "Use the configured native review panel.",
+      "files": "^skills/arena/SKILL\\.md$"
+    },
+    {
+      "pattern": "An agent that only dispatches, polls, or packs results runs on `claude-opus-5-5-medium-fast`.",
+      "replacement": "An agent that only dispatches, polls, or packs results uses the configured worker model at a supported medium effort.",
+      "rationale": "Native model slugs and effort are configured independently."
+    },
+    {
+      "pattern": "model: claude-opus-5-5-xhigh-fast\n",
+      "replacement": "",
+      "rationale": "Native wrapper gets its model and effort from the caller.",
+      "files": "^agents/poteto-agent\\.md$"
+    },
+    {
+      "pattern": "`readonly: true`",
+      "replacement": "a read-only brief",
+      "rationale": "Native Agent calls use supported schema; restrict the brief rather than passing Cursor-only fields.",
+      "files": "^skills/how/SKILL\\.md$"
+    },
+    {
+      "pattern": "`~/.cursor/skills/`",
+      "replacement": "the active runtime's personal skills directory",
+      "rationale": "Resolve personal skill storage through native runtime configuration."
+    },
+    {
       "regex": "default to one each on `(?:claude|gpt|grok|gemini|composer)-[^`]+` and `(?:claude|gpt|grok|gemini|composer)-[^`]+`\\.",
       "files": "^skills/arena/SKILL\\.md$",
       "replacement": "run one each on the defaults in [Models](#models).",
@@ -39,18 +110,18 @@
       "rationale": "Benchmark preparation must work on supported hosts without a Linux-only utility."
     },
     {
-      "pattern": "- Shipping UI / IDE / CLI → the matching control skill. `cursor-team-kit` publishes `control-cli` (CLIs and TUIs) and `control-ui` (browser / Electron / web UIs). For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.",
-      "replacement": "- Shipping UI / IDE / CLI → the driver skill. `run` ships with Claude Code and the model can invoke it for CLIs, TUIs, servers, and browser or Electron apps. The bundled `verify` runs only when the user types `/verify`, so for UIs use the project `verify` skill at `.claude/skills/verify/` (generate it with `/create-verification-skill`) and fall back to `run` when the repo has none. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.",
+      "pattern": "- Shipping UI / IDE / CLI \u2192 the matching control skill. `cursor-team-kit` publishes `control-cli` (CLIs and TUIs) and `control-ui` (browser / Electron / web UIs). For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.",
+      "replacement": "- Shipping UI / IDE / CLI \u2192 the driver skill. `run` ships with Claude Code and the model can invoke it for CLIs, TUIs, servers, and browser or Electron apps. The bundled `verify` runs only when the user types `/verify`, so for UIs use the project `verify` skill at `.claude/skills/verify/` (generate it with `/create-verification-skill`) and fall back to `run` when the repo has none. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.",
       "rationale": "Resolve surface drivers through the Claude Code and Codex portability policy instead of unavailable Cursor control plugins."
     },
     {
       "pattern": "with the matching control skill, such as `control-cli` or `control-ui` from `cursor-team-kit`, or a named driver where none exists",
-      "replacement": "with the driver selected through auto's Non-negotiables, or a named available driver where none exists",
+      "replacement": "with the driver selected through build's Non-negotiables, or a named available driver where none exists",
       "rationale": "Keep live verification while resolving drivers available in the active harness."
     },
     {
       "pattern": "The system prompt names the workspace's `agent-transcripts/` directory.",
-      "replacement": "Claude Code stores them at `~/.claude/projects/<encoded-cwd>/*.jsonl`, where `<encoded-cwd>` is the workspace's working directory with `/` → `-`.",
+      "replacement": "Claude Code stores them at `~/.claude/projects/<encoded-cwd>/*.jsonl`, where `<encoded-cwd>` is the workspace's working directory with `/` \u2192 `-`.",
       "rationale": "Claude Code's system prompt does not name a transcripts directory, so the port names the path and its encoding"
     },
     {
@@ -121,7 +192,7 @@
     },
     {
       "pattern": "run `scripts/worktree-audit.sh`",
-      "replacement": "run `skills/auto/scripts/worktree-audit.mjs` under the installed plugin",
+      "replacement": "run `skills/build/scripts/worktree-audit.mjs` under the installed plugin",
       "rationale": "the port ships its own audit script; a skill-relative path does not resolve from the working directory"
     },
     {
@@ -146,12 +217,12 @@
     },
     {
       "pattern": "This playbook replaces Cursor's built-in babysit skill for these requests, so do not route there even though its description matches the same words.",
-      "replacement": "This playbook supersedes the bundled **babysit** skill for these requests, so do not route there even though its description matches the same words. `/babysit` stays the standalone entry point outside auto.",
+      "replacement": "This playbook supersedes the bundled **babysit** skill for these requests, so do not route there even though its description matches the same words. `/babysit` stays the standalone entry point outside build.",
       "rationale": "the bundled babysit skill stays reachable by slash command; must precede the built-in babysit rule"
     },
     {
       "pattern": "status comes from `scripts/watch-pr/watch-pr`.",
-      "replacement": "status comes from the watcher at `skills/auto/scripts/watch-pr/watch-pr` under the installed plugin.",
+      "replacement": "status comes from the watcher at `skills/build/scripts/watch-pr/watch-pr` under the installed plugin.",
       "rationale": "a skill-relative path does not resolve from the working directory"
     },
     {
@@ -181,12 +252,12 @@
     },
     {
       "pattern": "re-read this playbook from trunk with `git show origin/main:pstack/skills/poteto-mode/playbooks/autopilot-full.md`",
-      "replacement": "re-read this playbook from disk (`skills/auto/playbooks/autopilot-full.md` under the installed plugin)",
+      "replacement": "re-read this playbook from disk (`skills/build/playbooks/autopilot-full.md` under the installed plugin)",
       "rationale": "the installed plugin, not an upstream checkout, is what the session runs"
     },
     {
       "pattern": "re-read this playbook from trunk with `git show origin/main:pstack/skills/poteto-mode/playbooks/autopilot-stack.md`",
-      "replacement": "re-read this playbook from disk (`skills/auto/playbooks/autopilot-stack.md` under the installed plugin)",
+      "replacement": "re-read this playbook from disk (`skills/build/playbooks/autopilot-stack.md` under the installed plugin)",
       "rationale": "same, for the stack playbook"
     },
     {
@@ -242,7 +313,7 @@
     {
       "pattern": "control skill",
       "replacement": "driver skill",
-      "rationale": "driver selection lives in auto/SKILL.md Non-negotiables; preserve the older generator trigger in its local description"
+      "rationale": "driver selection lives in build/SKILL.md Non-negotiables; preserve the older generator trigger in its local description"
     },
     {
       "pattern": "restart Cursor",
@@ -252,8 +323,8 @@
     {
       "regex": "\\(default `(?:claude|gpt|grok|gemini|composer)-[^`]+`\\)",
       "files": "^skills/poteto-mode/playbooks/",
-      "replacement": "(default in auto's Models section)",
-      "rationale": "model defaults live in models.json and are stamped into Models sections, never hard-coded in prose; playbooks belong to auto"
+      "replacement": "(default in build's Models section)",
+      "rationale": "model defaults live in models.json and are stamped into Models sections, never hard-coded in prose; playbooks belong to build"
     },
     {
       "regex": "\\(default `(?:claude|gpt|grok|gemini|composer)-[^`]+`\\)",
@@ -329,7 +400,7 @@
     },
     {
       "pattern": "subagent_type: \"poteto-agent\"",
-      "replacement": "subagent_type: \"astack:auto-agent\"",
+      "replacement": "subagent_type: \"astack:build-agent\"",
       "rationale": "plugin agents register under the plugin namespace; the bare name errors (#58)"
     },
     {
@@ -429,31 +500,31 @@
     },
     {
       "pattern": "such as `pstack` or `poteto-mode`",
-      "replacement": "such as `astack` or `auto`",
+      "replacement": "such as `astack` or `build`",
       "rationale": "Commit scope examples use this package name."
     },
     {
-      "replacement": "auto",
-      "rationale": "AStack exposes the local auto workflow names while retaining upstream source paths and attribution.",
+      "replacement": "build",
+      "rationale": "AStack exposes the local build workflow names while retaining upstream source paths and attribution.",
       "regex": "(?<!https?://[^\\s)<>`]*)(?<!github\\.com/[^\\s)<>`]*)poteto-mode"
     },
     {
-      "replacement": "auto-agent",
-      "rationale": "AStack exposes the local auto workflow names while retaining upstream source paths and attribution.",
+      "replacement": "build-agent",
+      "rationale": "AStack exposes the local build workflow names while retaining upstream source paths and attribution.",
       "regex": "(?<!https?://[^\\s)<>`]*)(?<!github\\.com/[^\\s)<>`]*)poteto-agent"
     },
     {
-      "replacement": "auto-help",
-      "rationale": "AStack exposes the local auto workflow names while retaining upstream source paths and attribution.",
+      "replacement": "build-help",
+      "rationale": "AStack exposes the local build workflow names while retaining upstream source paths and attribution.",
       "regex": "(?<!https?://[^\\s)<>`]*)(?<!github\\.com/[^\\s)<>`]*)poteto-help"
     },
     {
-      "regex": "[Pp]oteto(?:’s|'s)",
+      "regex": "[Pp]oteto(?:\u2019s|'s)",
       "replacement": "AStack's",
       "rationale": "Describe the local workflow without changing source attribution."
     },
     {
-      "replacement": "Auto",
+      "replacement": "Build",
       "rationale": "Use the local workflow name in headings.",
       "regex": "(?<!https?://[^\\s)<>`]*)(?<!github\\.com/[^\\s)<>`]*)Poteto"
     },
@@ -463,7 +534,7 @@
       "rationale": "Name the workflow instead of describing a personal style."
     },
     {
-      "pattern": "You are operating as auto's full agent style.",
+      "pattern": "You are operating as build's full agent style.",
       "replacement": "You are following the AStack workflow.",
       "rationale": "Describe the local workflow directly."
     }
@@ -483,19 +554,19 @@
     },
     {
       "token": "`verify` skill (UIs)",
-      "hint": "use the driver policy in auto/SKILL.md Non-negotiables"
+      "hint": "use the driver policy in build/SKILL.md Non-negotiables"
     },
     {
       "token": "`verify` for UIs",
-      "hint": "use the driver policy in auto/SKILL.md Non-negotiables"
+      "hint": "use the driver policy in build/SKILL.md Non-negotiables"
     },
     {
       "token": "control-cli",
-      "hint": "use the driver policy in auto/SKILL.md Non-negotiables; rewrite the sentence, don't token-swap"
+      "hint": "use the driver policy in build/SKILL.md Non-negotiables; rewrite the sentence, don't token-swap"
     },
     {
       "token": "control-ui",
-      "hint": "use the driver policy in auto/SKILL.md Non-negotiables; rewrite the sentence, don't token-swap"
+      "hint": "use the driver policy in build/SKILL.md Non-negotiables; rewrite the sentence, don't token-swap"
     },
     {
       "token": "AskQuestion",
@@ -564,8 +635,8 @@
   ],
   "pathRenames": {
     "skills/setup-pstack": "skills/setup-astack",
-    "skills/poteto-mode": "skills/auto",
-    "skills/poteto-help": "skills/auto-help",
-    "agents/poteto-agent.md": "agents/auto-agent.md"
+    "skills/poteto-mode": "skills/build",
+    "skills/poteto-help": "skills/build-help",
+    "agents/poteto-agent.md": "agents/build-agent.md"
   }
 }

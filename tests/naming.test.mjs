@@ -13,10 +13,10 @@ test("shipped runtime names use AStack except explicit provenance and checkpoint
   const allowed = new Map([
     ["README.md", /PStack-derived|pstack-claude is the attributed/],
     ["assets/astack-icon.prompt.txt", /pstack-claude/],
-    ["skills/auto-help/SKILL.md", /Original \[PStack sources\]/],
-    ["skills/auto/references/licenses/NOTICE.md", /pstack-derived|pstack-claude/],
-    ["skills/auto/references/resume-storage.md", /For compatibility with earlier releases/],
-    ["skills/auto/scripts/resume.mjs", /store = join\(project.gitDir, 'pstack', 'resume'\)/],
+    ["skills/build-help/SKILL.md", /Original \[PStack sources\]/],
+    ["skills/build/references/licenses/NOTICE.md", /pstack-derived|pstack-claude/],
+    ["skills/build/references/resume-storage.md", /For compatibility with earlier releases/],
+    ["skills/build/scripts/resume.mjs", /store = join\(project.gitDir, 'pstack', 'resume'\)/],
   ]);
   const stale = [];
   for (const file of walk(plugin)) {
@@ -40,27 +40,29 @@ test("branding adaptation preserves original source identities", () => {
   );
 });
 
-test("shipped workflow and routing expose only auto names", () => {
+test("shipped workflow and routing expose only build names", () => {
   const names = agentSkills(join(plugin, "skills")).map(({ name }) => name);
-  expect(names).toContain("auto");
-  expect(names).toContain("auto-help");
+  expect(names).toContain("build");
+  expect(names).toContain("build-help");
+  expect(names).not.toContain("auto");
+  expect(names).not.toContain("auto-help");
   for (const file of walk(plugin)) {
     expect(relative(plugin, file)).not.toMatch(/poteto/i);
     if (/\.(?:md|mjs|ts|json|sh|txt)$/.test(file)) {
       expect(readFileSync(file, "utf8")).not.toMatch(/poteto/i);
     }
   }
-  expect(readFileSync(join(plugin, "hooks/session-start-context.md"), "utf8")).toContain("astack:auto");
+  expect(readFileSync(join(plugin, "hooks/session-start-context.md"), "utf8")).toContain("astack:build");
   const manifest = JSON.parse(readFileSync(join(plugin, ".claude-plugin/plugin.json"), "utf8"));
-  expect(manifest.agents).toContain("./agents/auto-agent.md");
-  const mode = readFileSync(join(plugin, "skills/auto/SKILL.md"), "utf8");
-  expect(mode).toContain('subagent_type: "astack:auto-agent"');
-  expect(mode).toContain('subagent_type: "astack:auto-agent-<level>"');
-  expect(readFileSync(join(plugin, "effort-agents/auto-agent-high.md"), "utf8")).toContain("name: auto-agent-high");
+  expect(manifest.agents).toContain("./agents/build-agent.md");
+  const mode = readFileSync(join(plugin, "skills/build/SKILL.md"), "utf8");
+  expect(mode).toContain('subagent_type: "astack:build-agent"');
+  expect(mode).toContain('subagent_type: "astack:build-agent-<level>"');
+  expect(readFileSync(join(plugin, "effort-agents/build-agent-high.md"), "utf8")).toContain("name: build-agent-high");
   expect(existsSync(join(plugin, "skills/poteto-mode"))).toBe(false);
 });
 
-test("sync translates original workflow paths and references into auto names", () => {
+test("sync translates original workflow paths and references into build names", () => {
   const fixture = mkdtempSync(join(tmpdir(), "astack-auto-naming-"));
   const rules = JSON.parse(readFileSync(join(root, "tools/substitutions.json"), "utf8"));
   const { substitutions, denylist } = parseSubstitutions(rules);
@@ -81,11 +83,11 @@ test("sync translates original workflow paths and references into auto names", (
     });
     expect(report.conflicts).toEqual([]);
     expect(report.written.map(({ rel }) => rel).sort()).toEqual([
-      "agents/auto-agent.md", "skills/auto-help/SKILL.md", "skills/auto/SKILL.md",
+      "agents/build-agent.md", "skills/build-help/SKILL.md", "skills/build/SKILL.md",
     ]);
-    expect(readFileSync(join(fixture, "local/skills/auto/SKILL.md"), "utf8")).toBe("# Auto mode\nRun /auto and astack:auto-agent-high.\n");
-    expect(readFileSync(join(fixture, "local/skills/auto-help/SKILL.md"), "utf8")).toBe("Read ../auto/SKILL.md and run /auto-help.\n");
-    expect(readFileSync(join(fixture, "local/agents/auto-agent.md"), "utf8")).toBe("name: auto-agent\nRead auto.\n");
+    expect(readFileSync(join(fixture, "local/skills/build/SKILL.md"), "utf8")).toBe("# Build mode\nRun /build and astack:build-agent-high.\n");
+    expect(readFileSync(join(fixture, "local/skills/build-help/SKILL.md"), "utf8")).toBe("Read ../build/SKILL.md and run /build-help.\n");
+    expect(readFileSync(join(fixture, "local/agents/build-agent.md"), "utf8")).toBe("name: build-agent\nRead build.\n");
     expect(existsSync(join(fixture, "local/skills/poteto-mode"))).toBe(false);
   } finally {
     rmSync(fixture, { recursive: true, force: true });
